@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Citizenship interface
+- Keep all demo datasets in `src/features/citizenship/mocks.ts`; external API integration must be replaceable without editing presentation screens.
+- Screen views receive data and action callbacks as props; controllers own transient demo state and never call a real service.
+- Use the existing TanStack file routes and the shared Shell in the root; theme tokens live in `src/styles.css` to keep both themes consistent.
+- Keep quiz scoring and feedback in pure helpers with rule tests; mock exams never reveal correctness before the final result.
+- Account, purchase, contact and refund actions are explicitly simulated; do not add infrastructure or persistent browser storage.

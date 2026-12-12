@@ -1,0 +1,9 @@
+export type Question = { id: string; domain: string; text: string; choices: string[] };
+export type Exam = { id: string; kind: 'free' | 'mock'; total: number; timeLimitSec: number | null; startedAt: string; questions: Question[] };
+export type Feedback = { correct?: boolean; answer?: string; explanation?: string | null; guideRef?: string | null };
+export type Result = { score: number; total: number; answered: number; passed: boolean; domains: { domain: string; total: number; correct: number }[] | null; domainsLocked: boolean };
+export type Summary = { readiness: number | null; exams: number; dueCount: number; chapters: { domain: string; mastered: number; seen: number }[] };
+export type Language = 'fr' | 'en';
+export type DataStatus = 'ready' | 'loading' | 'error' | 'empty';
+export type Offer = { price: string; durationDays: number; refundDays: number };
+export type Review = { id: string; rating: number; comment: string };
